@@ -1,0 +1,7 @@
+Requirement already satisfied: scikit-learn in /home/codespace/.python/current/lib/python3.14/site-packages (1.9.1)
+Requirement already satisfied: numpy>=1.24.1 in /home/codespace/.python/current/lib/python3.14/site-packages (from scikit-learn) (2.5.5)
+Requirement already satisfied: scipy>=1.10.0 in /home/codespace/.python/current/lib/python3.14/site-packages (from scikit-learn) (1.18.1)
+Requirement already satisfied: joblib>=1.4.0 in /home/codespace/.python/current/lib/python3.14/site-packages (from scikit-learn) (1.6.0)
+Requirement already satisfied: narwhals>=2.0.1 in /home/codespace/.python/current/lib/python3.14/site-packages (from scikit-learn) (2.31.0)
+Requirement already satisfied: threadpoolctl>=3.5.0 in /home/codespace/.python/current/lib/python3.14/site-packages (from scikit-learn) (3.8.0)
+Requirement already satisfied: cloudpickle>=3.0 in /home/codespace/.python/current/lib/python3.14/site-packages (from joblib>=1.4.0->scikit-learn) (3.1.3)
