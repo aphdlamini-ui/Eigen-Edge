@@ -48,11 +48,13 @@ class EigenDiagnostics:
         return eigenvalues, eigenvectors, variance_explained, condition_number
 
     @staticmethod
-    def subspace_orthogonal_residual(X_bar, y_ref):
+    def subspace_orthogonal_residual(X_bar, y_ref) -> Optional[float]:
         if y_ref is None:
             return float("nan")
+        y_ref = np.asarray(y_ref)
         if y_ref.ndim != 1 or y_ref.shape[0] != X_bar.shape[0]:
-            raise ValueError("y_ref must be a 1D array with one value per row of X_bar")
+            print("y_ref must be a 1D array with one value per row of X_bar")
+            return None
 
         beta_hat, _, _, _ = np.linalg.lstsq(X_bar, y_ref, rcond=None)
         y_proj = X_bar @ beta_hat
@@ -70,9 +72,24 @@ class EigenDiagnostics:
         beta_cond: float = 0.15,
         u_min: float = 1.0,
         u_max: float = 3.0,
-    ) -> "EigenDiagnostics":
+    ) -> Optional["EigenDiagnostics"]:
+        try:
+            X_hist = np.asarray(X_hist, dtype=float)
+            x_new = np.asarray(x_new, dtype=float)
+        except (TypeError, ValueError):
+            print("X_hist and x_new must contain valid numeric data")
+            return None
+
+        if X_hist.ndim != 2:
+            print("X_hist must be a 2D array of historical features")
+            return None
         if x_new.ndim != 1 or x_new.shape[0] != X_hist.shape[1]:
-            raise ValueError("x_new must be a 1D array with one value per X_hist feature")
+            print(
+                "x_new must be a 1D array with exactly "
+                f"{X_hist.shape[1]} values (one per X_hist feature); "
+                f"got shape {x_new.shape}"
+            )
+            return None
 
         X_mean = np.mean(X_hist, axis=0)
         X_bar = X_hist - X_mean
@@ -94,6 +111,8 @@ class EigenDiagnostics:
         )
         uncertainty_u = float(np.clip(raw_uncertainty, u_min, u_max))
         residual_norm = EigenDiagnostics.subspace_orthogonal_residual(X_bar, y_ref)
+        if residual_norm is None:
+            return None
 
         return EigenDiagnostics(
             eigenvalues=eigenvalues,
